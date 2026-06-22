@@ -11,6 +11,10 @@ class MyUIApp extends StatelessWidget {
     return ScreenUtilInit(
         builder: (_ , child) {
           return MaterialApp(
+            theme: ThemeData(
+              colorSchemeSeed:Color(0xFF2196F3)
+              //Color(0xFF)
+            ),
             title: 'Arise Schedule',
             home: Splash_screan(),
 

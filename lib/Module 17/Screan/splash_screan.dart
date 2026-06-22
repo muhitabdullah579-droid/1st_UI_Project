@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../Utils/assets_paths.dart';
+import '../Widget/background_image.dart';
 
 class Splash_screan extends StatefulWidget {
   const Splash_screan({super.key});
@@ -12,7 +13,6 @@ class Splash_screan extends StatefulWidget {
 }
 
 class _Splash_screanState extends State<Splash_screan> {
-
   @override
   void initState() {
     // TODO: implement initState
@@ -20,26 +20,19 @@ class _Splash_screanState extends State<Splash_screan> {
     _movetonextscrean();
   }
 
-  Future<void> _movetonextscrean() async{
+  Future<void> _movetonextscrean() async {
     await Future.delayed(Duration(seconds: 2));
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => SignIn() ));
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => SignIn()),
+    );
   }
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-      body: Stack(children: [
-
-        Center(
-          child: SvgPicture.asset(
-              Assetpaths.logosvg,
-            width: 120,
-          ),
-        ),
-
-      ]
+      body: BackgroundImage(
+        child: Center(child: SvgPicture.asset(Assetpaths.logosvg, width: 120)),
       ),
     );
   }
