@@ -47,8 +47,7 @@ class _SignInState extends State<SignIn> {
                       focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(color: Colors.greenAccent),
                           borderRadius: BorderRadius.circular(5)
-                      ),
-                    ),
+                      ),),
 
 
                 ),
