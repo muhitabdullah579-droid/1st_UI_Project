@@ -1,23 +1,75 @@
+import 'package:first_ui_project/Module%2017/Screan/sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'Module 17/Screan/forgot_pass_screan.dart';
+import 'Module 17/Screan/sign_up.dart';
 import 'Module 17/Screan/splash_screan.dart';
 
-
 class MyUIApp extends StatelessWidget {
- MyUIApp({super.key});
+  MyUIApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-        builder: (_ , child) {
-          return MaterialApp(
-            title: 'Arise Schedule',
-            home: Splash_screan(),
+      builder: (_, child) {
+        return MaterialApp(
+          theme: ThemeData(
+            colorSchemeSeed: Color(0xFF2196F3),
+            //Color(0xFF)
+            inputDecorationTheme: InputDecorationTheme(
+              fillColor: Colors.white,
+              filled: true,
+              contentPadding: EdgeInsetsGeometry.symmetric(horizontal: 20),
 
-          );
-        }
+              hintStyle: TextStyle(fontSize: 20),
+              border: OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.greenAccent),
+                borderRadius: BorderRadius.circular(5),
+              ),
+
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.greenAccent),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              disabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.greenAccent),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.greenAccent),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.greenAccent),
+                borderRadius: BorderRadius.circular(5),
+              ),
+            ),
+            filledButtonTheme: FilledButtonThemeData(
+              style: FilledButton.styleFrom(
+                fixedSize: Size.fromWidth(double.maxFinite),
+                padding: EdgeInsets.symmetric(vertical: 20),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(0),
+                ),
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+              ),
+            ),
+           textTheme: TextTheme(
+             titleLarge: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
+           )
+
+          ),
+          title: 'Arise Schedule',
+          routes: <String, WidgetBuilder>{
+            '/': (_) => Splash_screen(),
+            '/sign-in': (_) => SignIn(),
+            '/sign-up': (_) => Signup()
+
+          },
+          initialRoute: '/',
+        );
+      },
     );
   }
 }
-
-
