@@ -1,7 +1,9 @@
 import 'package:first_ui_project/Module%2017/Screan/sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'Module 17/Screan/forgot_pass_screan.dart';
+import 'Module 17/Screan/forgot_pass_screen.dart';
+import 'Module 17/Screan/pin_verification_screen.dart';
+import 'Module 17/Screan/reset_password_screen.dart';
 import 'Module 17/Screan/sign_up.dart';
 import 'Module 17/Screan/splash_screan.dart';
 
@@ -16,6 +18,8 @@ class MyUIApp extends StatelessWidget {
           theme: ThemeData(
             colorSchemeSeed: Color(0xFF2196F3),
             //Color(0xFF)
+
+
             inputDecorationTheme: InputDecorationTheme(
               fillColor: Colors.white,
               filled: true,
@@ -44,6 +48,8 @@ class MyUIApp extends StatelessWidget {
                 borderRadius: BorderRadius.circular(5),
               ),
             ),
+
+
             filledButtonTheme: FilledButtonThemeData(
               style: FilledButton.styleFrom(
                 fixedSize: Size.fromWidth(double.maxFinite),
@@ -55,16 +61,23 @@ class MyUIApp extends StatelessWidget {
                 foregroundColor: Colors.white,
               ),
             ),
-           textTheme: TextTheme(
-             titleLarge: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
-           )
+
+
+            textTheme: TextTheme(
+              titleLarge: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
+              labelMedium: TextStyle(fontSize: 12, color: Colors.grey)
+            )
 
           ),
           title: 'Arise Schedule',
           routes: <String, WidgetBuilder>{
             '/': (_) => Splash_screen(),
             '/sign-in': (_) => SignIn(),
-            '/sign-up': (_) => Signup()
+            '/sign-up': (_) => Signup(),
+            '/forgot-password': (_) => Forgot_Password_Screen(),
+            '/pin-verify': (_) => PinVerification(),
+            '/set-pass': (_) => ResetPassword(),
+
 
           },
           initialRoute: '/',

@@ -42,13 +42,14 @@ class _SignupState extends State<Signup> {
                   onPressed: () {},
                   child: Icon(Icons.arrow_circle_right_outlined),
                 ),
+                const SizedBox(height: 20),
                 Center(
                   child: Column(
                     children: [
 
                       RichText(
                         text: TextSpan(
-                          text: 'Donot have an account?',
+                          text: 'Have an account?',
                           style: TextStyle(
                               color: Colors.black, fontWeight: FontWeight.w400
                           ),
@@ -70,7 +71,8 @@ class _SignupState extends State<Signup> {
       ),
     );
   }
-  void _onTapSignInButton() {}
-  void _onTapSignupButton() {}
-  void _onTapForgotPasswordButton() {}
+  void _onTapSignInButton() {
+    Navigator.pushNamed(context, '/sign-in');
+  }
+
 }

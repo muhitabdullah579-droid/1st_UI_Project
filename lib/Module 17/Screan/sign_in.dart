@@ -78,8 +78,12 @@ class _SignInState extends State<SignIn> {
     );
   }
   void _onTapSignInButton() {}
-  void _onTapSignupButton() {}
-  void _onTapForgotPasswordButton() {}
+  void _onTapSignupButton() {
+    Navigator.pushNamed(context, '/sign-up');
+  }
+  void _onTapForgotPasswordButton() {
+    Navigator.pushNamed(context, '/forgot-password');
+  }
 }
 
 

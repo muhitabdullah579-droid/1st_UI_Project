@@ -19,10 +19,10 @@ class _Splash_screenState extends State<Splash_screen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    _movetonextscrean();
+    _movetoNextScrean();
   }
 
-  Future<void> _movetonextscrean() async {
+  Future<void> _movetoNextScrean() async {
     await Future.delayed(Duration(seconds: 2));
     Navigator.pushReplacementNamed(
       context, '/sign-in'
