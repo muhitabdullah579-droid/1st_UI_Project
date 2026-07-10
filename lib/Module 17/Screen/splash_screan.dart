@@ -1,4 +1,4 @@
-import 'package:first_ui_project/Module%2017/Screan/sign_in.dart';
+import 'package:first_ui_project/Module%2017/Screen/sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 

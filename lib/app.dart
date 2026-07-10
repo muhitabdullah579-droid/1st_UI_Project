@@ -1,11 +1,13 @@
-import 'package:first_ui_project/Module%2017/Screan/sign_in.dart';
+import 'package:first_ui_project/Module%2017/Screen/sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'Module 17/Screan/forgot_pass_screen.dart';
-import 'Module 17/Screan/pin_verification_screen.dart';
-import 'Module 17/Screan/reset_password_screen.dart';
-import 'Module 17/Screan/sign_up.dart';
-import 'Module 17/Screan/splash_screan.dart';
+import 'Module 17/Screen/add_newtask_screen.dart';
+import 'Module 17/Screen/forgot_pass_screen.dart';
+import 'Module 17/Screen/main_bottom_nev_screen.dart';
+import 'Module 17/Screen/pin_verification_screen.dart';
+import 'Module 17/Screen/reset_password_screen.dart';
+import 'Module 17/Screen/sign_up.dart';
+import 'Module 17/Screen/splash_screan.dart';
 
 class MyUIApp extends StatelessWidget {
   MyUIApp({super.key});
@@ -77,6 +79,8 @@ class MyUIApp extends StatelessWidget {
             '/forgot-password': (_) => Forgot_Password_Screen(),
             '/pin-verify': (_) => PinVerification(),
             '/set-pass': (_) => ResetPassword(),
+            '/main_bottom_nev_screen': (_) => MainBottomNevScreen(),
+            '/add_new_task': (_) => AddNewTaskScreen(),
 
 
           },

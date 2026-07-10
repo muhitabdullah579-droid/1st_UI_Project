@@ -2,6 +2,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import '../Widget/background_image.dart';
+import 'dart:async';
+import 'package:flutter/material.dart';
+
 
 class PinVerification extends StatefulWidget {
   const PinVerification({super.key});
@@ -41,32 +44,32 @@ class _PinVerificationState extends State<PinVerification> {
                   length: 6,
                   obscureText: false,
                   animationType: AnimationType.fade,
+                  keyboardType: TextInputType.number,
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
                     borderRadius: BorderRadius.circular(5),
                     fieldHeight: 50,
                     fieldWidth: 40,
                     activeFillColor: Colors.white,
+                    inactiveFillColor: Colors.white,
+                    selectedFillColor: Colors.white
                   ),
                   animationDuration: const Duration(milliseconds: 300),
-                  backgroundColor: Colors.blue.shade50,
                   enableActiveFill: true,
-                  errorAnimationController: errorController,
-                  controller: textEditingController,
                   onCompleted: (v) {
                     print("Completed");
                   },
                   onChanged: (value) {
                     print(value);
                     setState(() {
-                      currentText = value;
+                      var currentText = value;
                     });
                   },
                   beforeTextPaste: (text) {
                     print("Allowing to paste $text");
                     return true;
                   },
-                )
+                ),
 
 
 

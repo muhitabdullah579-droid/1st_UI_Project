@@ -41,7 +41,7 @@ class _SignInState extends State<SignIn> {
                 const SizedBox(height: 20,),
                 FilledButton(
 
-                  onPressed: _onTapSignInButton,
+                  onPressed: _onTapMainBottomNevScreenButton,
                   child: Icon(Icons.arrow_circle_right_outlined),
                 ),
                 const SizedBox(height: 20,),
@@ -77,7 +77,9 @@ class _SignInState extends State<SignIn> {
       ),
     );
   }
-  void _onTapSignInButton() {}
+  void _onTapMainBottomNevScreenButton() {
+    Navigator.pushNamed(context, '/main_bottom_nev_screen');
+  }
   void _onTapSignupButton() {
     Navigator.pushNamed(context, '/sign-up');
   }
