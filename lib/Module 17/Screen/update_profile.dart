@@ -1,18 +1,16 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../Widget/background_image.dart';
+import '../Widget/photo_picker.dart';
 
-class Signup extends StatefulWidget {
-  const Signup({super.key});
-
-  static const String name = '/sign-up';
+class UpdateProfile extends StatefulWidget {
+  const UpdateProfile({super.key});
 
   @override
-  State<Signup> createState() => _SignupState();
+  State<UpdateProfile> createState() => _UpdateProfileState();
 }
 
-class _SignupState extends State<Signup> {
+class _UpdateProfileState extends State<UpdateProfile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,10 +21,14 @@ class _SignupState extends State<Signup> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+
                 Text(
-                    'Join With Us',
+                    'Update Your Profile',
                     style:Theme.of(context).textTheme.titleLarge
                 ),
+                const SizedBox(height: 20),
+                photo_picker(),
+
                 const SizedBox(height: 20),
                 TextFormField(decoration: InputDecoration(hintText: 'Email')),
                 const SizedBox(height: 20),
@@ -43,27 +45,7 @@ class _SignupState extends State<Signup> {
                   child: Icon(Icons.arrow_circle_right_outlined),
                 ),
                 const SizedBox(height: 20),
-                Center(
-                  child: Column(
-                    children: [
 
-                      RichText(
-                        text: TextSpan(
-                          text: 'Have an account?',
-                          style: TextStyle(
-                              color: Colors.black, fontWeight: FontWeight.w400
-                          ),
-                          children: [TextSpan(text: 'Sign In',
-                              style: TextStyle(color: Colors.green),
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = _onTapSignInButton
-                          )
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
           ),
@@ -71,8 +53,5 @@ class _SignupState extends State<Signup> {
       ),
     );
   }
-  void _onTapSignInButton() {
-    Navigator.pushNamed(context, '/sign-in');
-  }
-
 }
+

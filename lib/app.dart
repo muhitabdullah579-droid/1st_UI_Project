@@ -8,6 +8,7 @@ import 'Module 17/Screen/pin_verification_screen.dart';
 import 'Module 17/Screen/reset_password_screen.dart';
 import 'Module 17/Screen/sign_up.dart';
 import 'Module 17/Screen/splash_screan.dart';
+import 'Module 17/Screen/update_profile.dart';
 
 class MyUIApp extends StatelessWidget {
   MyUIApp({super.key});
@@ -81,6 +82,7 @@ class MyUIApp extends StatelessWidget {
             '/set-pass': (_) => ResetPassword(),
             '/main_bottom_nev_screen': (_) => MainBottomNevScreen(),
             '/add_new_task': (_) => AddNewTaskScreen(),
+            '/update_profiles': (_) => UpdateProfile(),
 
 
           },
