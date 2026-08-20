@@ -4,10 +4,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart';
 
 class NetworkCaller {
-  Future<NetworkResponse> getRequest(String url) async {
+  static Future<NetworkResponse> getRequest(String url) async {
     try {
       Uri uri = Uri.parse(url);
-      _logRequest(url);
+       _logRequest(url);
       Response response = await get(uri);
       _logResponse(url, response);
 
@@ -34,13 +34,13 @@ class NetworkCaller {
     }
   }
 
-  Future<NetworkResponse> postRequest(
+  static Future<NetworkResponse> postrequest(
     String url,
-    Map<String, dynamic>? body,
+      {Map<String, dynamic>? body}
   ) async {
     try {
       Uri uri = Uri.parse(url);
-      _logRequest(url, body= body);
+      _logRequest(url, body: body);
       Response response = await post(
         uri,
         headers: {'Content-Type': 'application/json'},
@@ -71,12 +71,12 @@ class NetworkCaller {
     }
   }
 
-  void _logRequest(String url,Map<String, dynamic>? body) {
+  static void _logRequest(String url, {Map<String, dynamic>? body}) {
     debugPrint('Url :$url\n'
         'Body=$body');
   }
 
-  void _logResponse(String url, Response response) {
+  static void _logResponse(String url, Response response) {
     debugPrint(
       'Url :$url\n'
       'Status code : ${response.statusCode}\n'
