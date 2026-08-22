@@ -120,7 +120,7 @@ class _SignupState extends State<Signup> {
     setState(() {
 
     });
-    Map<String, dynamic> requestbody = {
+    Map<String, dynamic> requestbody =  {
       "email": _emailController.text.trim(),
       "firstName": _firstnameController.text.trim(),
       "lastName": _lastnameController.text.trim(),
