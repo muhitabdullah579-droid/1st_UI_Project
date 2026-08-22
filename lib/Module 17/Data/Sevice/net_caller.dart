@@ -36,7 +36,7 @@ class NetworkCaller {
 
   static Future<NetworkResponse> postrequest(
     String url,
-      {Map<String, dynamic>? body}
+      {Map<String, dynamic>? body, https}
   ) async {
     try {
       Uri uri = Uri.parse(url);

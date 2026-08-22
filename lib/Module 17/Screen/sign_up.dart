@@ -23,6 +23,7 @@ class _SignupState extends State<Signup> {
   final TextEditingController _passController = TextEditingController();
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   bool _signupinProgrs = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,17 +39,22 @@ class _SignupState extends State<Signup> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      'Join With Us',
-                      style:Theme.of(context).textTheme.titleLarge
+                        'Join With Us',
+                        style: Theme
+                            .of(context)
+                            .textTheme
+                            .titleLarge
                     ),
                     const SizedBox(height: 20),
                     TextFormField(
                         controller: _emailController,
-                        validator: (String? value){
-                          if(value?.trim().isEmpty ?? true){
+                        validator: (String? value) {
+                          if (value
+                              ?.trim()
+                              .isEmpty ?? true) {
                             return 'Enter your Email';
                           }
-                          if(EmailValidator.validate(value!)){
+                          if (EmailValidator.validate(value!)) {
                             return 'Enter a valid email';
                           }
 
@@ -56,13 +62,17 @@ class _SignupState extends State<Signup> {
                         },
                         decoration: InputDecoration(hintText: 'Email')),
                     const SizedBox(height: 20),
-                    TextFormField(decoration: InputDecoration(hintText: 'First'),),
+                    TextFormField(
+                      decoration: InputDecoration(hintText: 'First'),),
                     const SizedBox(height: 20),
-                    TextFormField(decoration: InputDecoration(hintText: 'Last name'),),
+                    TextFormField(
+                      decoration: InputDecoration(hintText: 'Last name'),),
                     const SizedBox(height: 20),
-                    TextFormField(decoration: InputDecoration(hintText: 'Mobile'),),
+                    TextFormField(
+                      decoration: InputDecoration(hintText: 'Mobile'),),
                     const SizedBox(height: 20),
-                    TextFormField(decoration: InputDecoration(hintText: 'Password'),),
+                    TextFormField(
+                      decoration: InputDecoration(hintText: 'Password'),),
                     const SizedBox(height: 20),
                     FilledButton(
                       onPressed: () {},
@@ -77,12 +87,13 @@ class _SignupState extends State<Signup> {
                             text: TextSpan(
                               text: 'Have an account?',
                               style: TextStyle(
-                                  color: Colors.black, fontWeight: FontWeight.w400
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w400
                               ),
                               children: [TextSpan(text: 'Sign In',
                                   style: TextStyle(color: Colors.green),
-                                recognizer: TapGestureRecognizer()
-                                  ..onTap = _onTapSignInButton
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = _onTapSignInButton
                               )
                               ],
                             ),
@@ -99,22 +110,26 @@ class _SignupState extends State<Signup> {
       ),
     );
   }
+
   void _onTapSignInButton() {
     Navigator.pushNamed(context, '/sign-in');
   }
-Future<void> _signup() async{
+
+  Future<void> _signup() async {
     _signupinProgrs = true;
     setState(() {
 
     });
-   Map<String, dynamic> requestbody={
-     "email":_emailController.text.trim(),
-     "firstName":_firstnameController.text.trim(),
-     "lastName":_lastnameController.text.trim(),
-     "mobile":_mobileController.text.trim(),
-     "password":_passController.text
-   };
-   NetworkResponse response = await NetworkCaller.postrequest(https://task-manager-api.ostad.live/api/v1/Registration);
-   }
-}
+    Map<String, dynamic> requestbody = {
+      "email": _emailController.text.trim(),
+      "firstName": _firstnameController.text.trim(),
+      "lastName": _lastnameController.text.trim(),
+      "mobile": _mobileController.text.trim(),
+      "password": _passController.text
+    };
+    //NetworkResponse response = await NetworkCaller.postrequest(
+       // https: //task-manager-api.ostad.live/api/v1/Registration);
+    //);
+  }
 
+}
