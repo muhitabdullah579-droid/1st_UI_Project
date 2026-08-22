@@ -126,7 +126,7 @@ class _SignupState extends State<Signup> {
       "lastName": _lastnameController.text.trim(),
       "mobile": _mobileController.text.trim(),
       "password": _passController.text
-    };
+     };
     //NetworkResponse response = await NetworkCaller.postrequest(
        // https: //task-manager-api.ostad.live/api/v1/Registration);
     //);
